@@ -73,3 +73,7 @@ systemctl --user restart nanoclaw
 ## Container Build Cache
 
 The container buildkit caches the build context aggressively. `--no-cache` alone does NOT invalidate COPY steps — the builder's volume retains stale files. To force a truly clean rebuild, prune the builder then re-run `./container/build.sh`.
+
+## GCR-KB (the home wiki)
+
+This project has a page in GCR-KB, Shannon's home wiki (http://gcrwiki.home:8800, pages in the private repo `shannon-sax/gcr-kb`, branch `main`). Whenever a change here is built, deployed, retired, or alters how it runs (address, port, host, schedule, where a secret lives, how to deploy), update `projects/nanoclaw.md` in `gcr-kb` and add one line to `timeline.md` in the same piece of work, by pull request. Keep each page's YAML header and its headings; never put a password, key, token or other secret value in the wiki, only where it is kept. Wiki-only pull requests may be merged by Claude once their checks pass.
